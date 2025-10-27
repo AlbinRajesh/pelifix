@@ -17,8 +17,15 @@ Including another URLconf
 from django.contrib import admin
 from django.urls import path, include
 
+from django.contrib import admin
+from django.urls import path, include
+from core.api import views  # 👈 Add this import
+
 urlpatterns = [
+    path('', views.home, name='home'),  # 👈 Add this line
     path('admin/', admin.site.urls),
-    path('', include('core.urls')),  # 👈 add this
-    
+    path('api/', include('core.api.urls')),
 ]
+
+    
+
