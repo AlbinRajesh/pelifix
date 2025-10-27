@@ -5,6 +5,11 @@ class CoreConfig(AppConfig):
     name = 'core'
 
     def ready(self):
-        from core.recommender import movie_model
-        movie_model.load_model()
-        print("🚀 Movie model preloaded at startup.")
+        # Import and load model only once when Django starts
+        try:
+            from core.recommender.movie_model import load_model
+            print("⚙️ Initializing movie recommender model...")
+            load_model()
+            print("✅ Movie recommender model ready!")
+        except Exception as e:
+            print(f"⚠️ Could not load movie model on startup: {e}")

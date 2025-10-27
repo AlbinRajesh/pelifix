@@ -1,0 +1,57 @@
+# Python cache files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual environment
+venv/
+env/
+ENV/
+.venv/
+
+# Django stuff
+*.log
+*.pot
+*.pyc
+db.sqlite3
+media/
+staticfiles/
+
+# IDEs / Editors
+.vscode/
+.idea/
+*.sublime-project
+*.sublime-workspace
+
+# OS Files
+.DS_Store
+Thumbs.db
+
+# Environment & secrets
+.env
+*.env
+
+# Jupyter Notebooks
+.ipynb_checkpoints/
+
+# Cache and temporary files
+*.bak
+*.swp
+*.tmp
+*.log
+
+# Compiled code
+*.so
+
+# Local settings
+local_settings.py
+
+# Node (if frontend used)
+node_modules/
+build/
+dist/
+
+# Backup files
+*.zip
+*.tar.gz
+*.rar

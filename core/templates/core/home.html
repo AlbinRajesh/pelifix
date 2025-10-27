@@ -1,49 +1,98 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <title>Movie Matcher 🎬</title>
-  <style>
-    body { font-family: Arial; background: #f9f9f9; text-align: center; }
-    .container { width: 60%; margin: 40px auto; background: white; padding: 20px; border-radius: 8px; }
-    table { width: 100%; border-collapse: collapse; margin-top: 20px; }
-    th, td { padding: 10px; border-bottom: 1px solid #ddd; }
-    th { background: #f2f2f2; }
-  </style>
+    <meta charset="UTF-8">
+    <title>🎥 Movie Matcher</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #0b0c10;
+            color: #ffffff;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            margin: 0;
+        }
+        h1 {
+            color: #66fcf1;
+        }
+        form {
+            margin-top: 20px;
+        }
+        input[type="text"] {
+            padding: 10px;
+            width: 300px;
+            border: none;
+            border-radius: 8px;
+        }
+        button {
+            padding: 10px 15px;
+            margin-left: 10px;
+            border: none;
+            border-radius: 8px;
+            background-color: #45a29e;
+            color: white;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: #66fcf1;
+            color: #0b0c10;
+        }
+        .results {
+            margin-top: 40px;
+            width: 60%;
+            text-align: left;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            color: white;
+        }
+        th, td {
+            padding: 10px;
+            border-bottom: 1px solid #45a29e;
+        }
+        th {
+            color: #66fcf1;
+        }
+    </style>
 </head>
 <body>
-<div class="container">
-  <h1>🎥 Movie Matcher</h1>
-  <form method="POST">
-    {% csrf_token %}
-    <input type="text" name="movie_name" placeholder="Enter a movie name..." required>
-    <button type="submit">Recommend</button>
-  </form>
+    <h1>🎬 Movie Matcher</h1>
+    <form method="POST">
+        {% csrf_token %}
+        <input type="text" name="movie_name" placeholder="Enter a movie name..." required>
+        <button type="submit">Recommend</button>
+    </form>
+    {% if message %}
+    <p style="margin-top:20px; color:#ff6b6b; font-size:18px;">{{ message }}</p>
+    {% endif %}
 
-  {% if searched %}
-    <h3>Results for: "{{ searched }}"</h3>
-  {% endif %}
 
-  {% if recommendations %}
-    <table>
-      <tr>
-        <th>Title</th>
-        <th>Genre</th>
-        <th>IMDb Rating</th>
-        <th>MetaScore</th>
-        <th>Duration</th>
-      </tr>
-      {% for movie in recommendations.values %}
-      <tr>
-        <td>{{ movie.Title }}</td>
-        <td>{{ movie.Genre }}</td>
-        <td>{{ movie["IMDb Rating"] }}</td>
-        <td>{{ movie.MetaScore }}</td>
-        <td>{{ movie["Duration (minutes)"] }}</td>
-      </tr>
-      {% endfor %}
-    </table>
-  {% endif %}
-</div>
+    {% if movies %}
+    <div class="results">
+        <h2>Recommended Movies:</h2>
+        <table>
+            <tr>
+                <th>Title</th>
+                <th>Genre</th>
+                <th>IMDb Rating</th>
+                <th>MetaScore</th>
+                <th>Duration (minutes)</th>
+            </tr>
+            {% for movie in movies %}
+            <tr>
+                <td>{{ movie.Title }}</td>
+                <td>{{ movie.Genre }}</td>
+                <td>{{ movie.IMDb_Rating }}</td>
+                <td>{{ movie.MetaScore }}</td>
+                <td>{{ movie.Duration_minutes }}</td>
+            </tr>
+            {% endfor %}
+        </table>
+    </div>
+    {% endif %}
 </body>
 </html>
