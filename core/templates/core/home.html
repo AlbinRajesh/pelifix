@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Movie Matcher 🎬</title>
+  <style>
+    body { font-family: Arial; background: #f9f9f9; text-align: center; }
+    .container { width: 60%; margin: 40px auto; background: white; padding: 20px; border-radius: 8px; }
+    table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+    th, td { padding: 10px; border-bottom: 1px solid #ddd; }
+    th { background: #f2f2f2; }
+  </style>
+</head>
+<body>
+<div class="container">
+  <h1>🎥 Movie Matcher</h1>
+  <form method="POST">
+    {% csrf_token %}
+    <input type="text" name="movie_name" placeholder="Enter a movie name..." required>
+    <button type="submit">Recommend</button>
+  </form>
+
+  {% if searched %}
+    <h3>Results for: "{{ searched }}"</h3>
+  {% endif %}
+
+  {% if recommendations %}
+    <table>
+      <tr>
+        <th>Title</th>
+        <th>Genre</th>
+        <th>IMDb Rating</th>
+        <th>MetaScore</th>
+        <th>Duration</th>
+      </tr>
+      {% for movie in recommendations.values %}
+      <tr>
+        <td>{{ movie.Title }}</td>
+        <td>{{ movie.Genre }}</td>
+        <td>{{ movie["IMDb Rating"] }}</td>
+        <td>{{ movie.MetaScore }}</td>
+        <td>{{ movie["Duration (minutes)"] }}</td>
+      </tr>
+      {% endfor %}
+    </table>
+  {% endif %}
+</div>
+</body>
+</html>
