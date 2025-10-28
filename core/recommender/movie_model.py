@@ -37,6 +37,8 @@ def load_model():
         'metascore': 'MetaScore',
         'duration_minutes': 'Duration (minutes)'
     }, inplace=True)
+    if 'poster_src' not in df.columns:
+        df['poster_src'] = None
 
 
     # Drop missing or invalid values
@@ -94,5 +96,5 @@ def recommend_movies_fuzzy(movie_name, df, knn_model, feature_matrix, n=5, sort_
     if sort_by in recommended.columns:
         recommended = recommended.sort_values(by=sort_by, ascending=False)
 
-    return recommended[['Title', 'Genre', 'IMDb Rating', 'MetaScore', 'Duration (minutes)']]
+    return recommended[['Title', 'Genre', 'IMDb Rating', 'MetaScore', 'Duration (minutes)', 'poster_src']]
 

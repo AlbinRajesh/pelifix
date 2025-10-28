@@ -1,11 +1,13 @@
 from django.http import JsonResponse
 from django.shortcuts import render
 from core.recommender.movie_model import load_model, recommend_movies_fuzzy, df, knn, feature_matrix
+from core.models import Movie
 
 load_model()
 
 def home(request):
-    return render(request, 'core/home.html')
+    movies = Movie.objects.all()[:50]  # show first 50 movies for example
+    return render(request, 'core/home.html', {'movies': movies})
 
 def recommend_api(request):
     query = request.GET.get("movie", "").strip()

@@ -69,19 +69,22 @@ function displayMovies(movies) {
     // Safely read each key
     const title = movie["Title"] || "Unknown Title";
     const genre = movie["Genre"] || "N/A";
-    const rating = movie["IMDb Rating"] !== undefined ? movie["IMDb Rating"] : "N/A";
+    const rating = movie["IMDb_Rating"] !== undefined ? movie["IMDb_Rating"] : "N/A";
     const metascore = movie["MetaScore"] !== undefined ? movie["MetaScore"] : "N/A";
-    const duration = movie["Duration (minutes)"] !== undefined ? movie["Duration (minutes)"] : "?";
+    const duration = movie["Duration_minutes"] !== undefined ? movie["Duration_minutes"] : "?";
+    const poster = movie["Poster_src"] || "https://via.placeholder.com/180x270?text=No+Image";  // 👈 ADD HERE
 
     const card = document.createElement("div");
     card.className = "movie-card";
 
     card.innerHTML = `
-      <div class="movie-poster">🎬</div>
+      <div class="movie-poster">
+        <img src="${poster}" alt="${title} Poster" />
+      </div>
       <div class="movie-info">
         <div class="movie-title">${title}</div>
         <div class="movie-genre">🎭 ${genre}</div>
-        <div class="movie-rating"> ${rating}</div>
+        <div class="movie-rating">⭐ ${rating}</div>
         <div class="movie-duration">🕒 ${duration} mins</div>
         <div class="movie-score">💯 MetaScore: ${metascore}</div>
       </div>
