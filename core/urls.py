@@ -1,11 +1,7 @@
 from django.urls import path
-from django.shortcuts import render
-from .views import RecommendView
-
-def home(request):
-    return render(request, 'home.html')
+from core import views
 
 urlpatterns = [
-    path('', home, name='home'),
-    path('recommend/', RecommendView.as_view(), name='recommend-movie'),
+    path('', views.home, name='home'),
+    path('api/recommend/', views.recommend_api, name='recommend_api'),
 ]

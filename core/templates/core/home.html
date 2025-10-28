@@ -1,91 +1,43 @@
+{% load static %} 
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Movie Matcher</title>
-    <style>
-        body {
-            background-color: #000;
-            color: #fff;
-            font-family: "Poppins", sans-serif;
-            text-align: center;
-            padding-top: 100px;
-        }
-        h1 {
-            font-size: 2.5em;
-            margin-bottom: 20px;
-        }
-        input {
-            padding: 10px;
-            width: 250px;
-            border: none;
-            border-radius: 5px;
-            outline: none;
-        }
-        button {
-            padding: 10px 20px;
-            margin-left: 10px;
-            background-color: #ff3c00;
-            color: white;
-            border: none;
-            border-radius: 5px;
-            cursor: pointer;
-            font-weight: bold;
-        }
-        button:hover {
-            background-color: #ff5722;
-        }
-        #results {
-            margin-top: 40px;
-        }
-        .movie {
-            background-color: #111;
-            border: 1px solid #333;
-            padding: 15px;
-            margin: 10px auto;
-            width: 60%;
-            border-radius: 8px;
-        }
-    </style>
+    <title>Movie Recommender</title>
+    <link rel="stylesheet" href="{% static 'core/css/style.css' %}">
 </head>
 <body>
-    <h1>🎬 Movie Matcher</h1>
-    <p>Find movies similar to your favorite!</p>
+    <div class="container">
+        <header>
+            <h1>🎬 CINEMATIC</h1>
+            <p class="tagline">Your Next Obsession Awaits</p>
+        </header>
 
-    <input type="text" id="movieInput" placeholder="Enter a movie name...">
-    <button onclick="getRecommendations()">Search</button>
+        <div class="search-section">
+            <div class="search-box">
+                <input type="text" id="searchInput" placeholder="Search movies, genres, actors..." />
+                <button id="searchBtn">Search</button>
+            </div>
+            <div class="filter-chips">
+                <span class="chip" data-genre="action">Action</span>
+                <span class="chip" data-genre="comedy">Comedy</span>
+                <span class="chip" data-genre="drama">Drama</span>
+                <span class="chip" data-genre="sci-fi">Sci-Fi</span>
+                <span class="chip" data-genre="horror">Horror</span>
+            </div>
+        </div>
 
-    <div id="results"></div>
+        <div class="loading" id="loading">
+            <div class="loader"></div>
+        </div>
 
-    <script>
-        async function getRecommendations() {
-            const movieName = document.getElementById('movieInput').value;
-            const resultsDiv = document.getElementById('results');
-            resultsDiv.innerHTML = 'Loading...';
+        <div class="recommendations" id="recommendations">
+            <h2 class="section-title">Recommended Movies</h2>
+            <div class="movie-grid" id="movieGrid"></div>
+        </div>
+    </div>
 
-            const response = await fetch(`/api/recommend/?movie=${movieName}`);
-            const data = await response.json();
-
-            resultsDiv.innerHTML = '';
-            if (data.error || data.message) {
-                resultsDiv.innerHTML = `<p>${data.error || data.message}</p>`;
-                return;
-            }
-
-            data.forEach(movie => {
-                const div = document.createElement('div');
-                div.className = 'movie';
-                div.innerHTML = `
-                    <h3>${movie.Title}</h3>
-                    <p><strong>Genre:</strong> ${movie.Genre}</p>
-                    <p><strong>IMDb Rating:</strong> ${movie['IMDb Rating']}</p>
-                    <p><strong>MetaScore:</strong> ${movie.MetaScore}</p>
-                    <p><strong>Duration:</strong> ${movie['Duration (minutes)']} mins</p>
-                `;
-                resultsDiv.appendChild(div);
-            });
-        }
-    </script>
+    <script src="{% static 'core/js/script.js' %}"></script>
 </body>
 </html>
