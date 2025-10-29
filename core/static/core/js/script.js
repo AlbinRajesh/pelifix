@@ -63,6 +63,8 @@ function displayMovies(movies) {
     return;
   }
 
+  movies = movies.slice(0, 8); // ✅ show top 8 only
+
   movies.forEach((movie, index) => {
     console.log(`Rendering movie ${index + 1}:`, movie); // Debugging log
 
@@ -72,14 +74,18 @@ function displayMovies(movies) {
     const rating = movie["IMDb_Rating"] !== undefined ? movie["IMDb_Rating"] : "N/A";
     const metascore = movie["MetaScore"] !== undefined ? movie["MetaScore"] : "N/A";
     const duration = movie["Duration_minutes"] !== undefined ? movie["Duration_minutes"] : "?";
-    const poster = movie["Poster_src"] || "https://via.placeholder.com/180x270?text=No+Image";  // 👈 ADD HERE
+
+    const posterRaw = movie["Poster_src"] || movie["Poster-src"] || "";
+    const isValidPoster = posterRaw.startsWith("http") && posterRaw.length > 10;
+    const poster = isValidPoster ? posterRaw : "https://via.placeholder.com/180x270?text=No+Image";
+    
 
     const card = document.createElement("div");
     card.className = "movie-card";
 
     card.innerHTML = `
       <div class="movie-poster">
-        <img src="${poster}" alt="${title} Poster" />
+        <img src="${poster}" alt="${title} Poster" loading="lazy">
       </div>
       <div class="movie-info">
         <div class="movie-title">${title}</div>
@@ -89,7 +95,6 @@ function displayMovies(movies) {
         <div class="movie-score">💯 MetaScore: ${metascore}</div>
       </div>
     `;
-
     movieGrid.appendChild(card);
   });
 }

@@ -14,7 +14,7 @@ class RecommendView(APIView):
             )
 
         load_model()
-        results = recommend_movies_fuzzy(movie_name, df, knn, feature_matrix)
+        results = recommend_movies_fuzzy(movie_name, df, knn, feature_matrix, n=8)
 
         if isinstance(results, str):
             return Response({"message": results}, status=status.HTTP_404_NOT_FOUND)

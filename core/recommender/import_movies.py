@@ -5,6 +5,7 @@ def import_movies():
     csv_path = r"C:\Users\LENOVO\movie_matcher\core\recommender\movies_combined.csv"
  # 👉 update if needed
     df = pd.read_csv(csv_path)
+    df['Poster-src'] = df['Poster-src'].astype(str).str.strip().str.replace('"', '', regex=False)
 
     print("CSV Columns:", df.columns.tolist())
 
